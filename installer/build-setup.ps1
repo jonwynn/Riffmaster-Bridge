@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $release = Join-Path $root 'release'
 $deps = Join-Path $PSScriptRoot 'redist'
-$stem = 'RiffmasterBridge-0.1.0-beta.1-win-x64'
+$stem = 'RiffmasterBridge-0.1.0-win-x64'
 $exe = $stem + '.exe'
 $setup = $stem + '-Setup.exe'
 $target = Join-Path $release $setup
@@ -44,6 +44,9 @@ try {
     $env:TEMP = $env:TMP = $work
     $docs = @('README.md','CHANGELOG.md','START HERE.html','THIRD-PARTY-NOTICES.txt')
     foreach ($doc in $docs) { Copy-Item -LiteralPath (Join-Path $root $doc) -Destination $work }
+    foreach ($doc in 'bridge.png','BUILDING.md') {
+        Copy-Item -LiteralPath (Join-Path $root "docs\$doc") -Destination $work
+    }
     Copy-Item -LiteralPath "$release\$exe" -Destination $work
     Copy-Item -LiteralPath "$PSScriptRoot\ViGEmBus-License.txt" -Destination $work
     $redist = @('GameInputRedist.msi','ViGEmBus_1.22.0_x64_x86_arm64.exe','GameInput-License.txt','GameInput-Notice.txt')
@@ -70,7 +73,7 @@ try {
     Build-Installer $false
     $built = Join-Path $work $setup
     $info = (Get-Item -LiteralPath $built).VersionInfo
-    if ($info.ProductVersion.Trim() -ne '0.1.0-beta.1' -or $info.FileVersion.Trim() -ne '0.1.0-beta.1' -or
+    if ($info.IsPreRelease -or $info.ProductVersion.Trim() -ne '0.1.0' -or $info.FileVersion.Trim() -ne '0.1.0' -or
         $info.CompanyName.Trim() -ne 'jonw_CH') {throw 'Unexpected installer version information.'}
     Write-Output "Compiled $setup"
     if (!$CompileOnly) {

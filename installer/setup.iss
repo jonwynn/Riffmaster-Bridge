@@ -2,7 +2,7 @@
   #error Use build-setup.ps1 to verify and stage the publisher files.
 #endif
 #define Product "Riffmaster Bridge"
-#define SemVer "0.1.0-beta.1"
+#define SemVer "0.1.0"
 #define Stem "RiffmasterBridge-" + SemVer + "-win-x64"
 #define DesktopExe Stem + ".exe"
 #define RuntimeFile "GameInputRedist.msi"
@@ -68,6 +68,8 @@ Source: "{#Payload}\{#RuntimeFile}"; Flags: dontcopy noencryption
 Source: "{#Payload}\{#BusFile}"; Flags: dontcopy noencryption
 Source: "{#Payload}\{#DesktopExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\START HERE.html"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Payload}\bridge.png"; DestDir: "{app}\docs"; Flags: ignoreversion
+Source: "{#Payload}\BUILDING.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "{#Payload}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\CHANGELOG.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion

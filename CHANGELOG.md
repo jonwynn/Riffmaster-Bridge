@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0](https://github.com/jonwynn/Riffmaster-Bridge/releases/tag/v0.1.0) — 2026-12-27
+
+- Published the Windows x64 installer and portable app as 0.1.0. Updated the Windows file details, in-app version and download names. The release uses the same controller mapping, connection checks and input handling as 0.1.0-beta.1.
+- Added public download links, an illustrated setup walkthrough, troubleshooting steps and guidance for sharing a support request without personal details.
+- Included the app preview and build and test notes in both downloads. Added build checks for Windows release metadata and verified the offline documentation in setup simulations.
+- Added a portable packaging script that selects seven files, checks each archived file and refuses to replace an existing ZIP. Added a public support form.
+
 ## [0.1.0-beta.1](https://github.com/jonwynn/Riffmaster-Bridge/releases/tag/v0.1.0-beta.1) — Prerelease
 
 - Added Xbox Riffmaster input for legacy Clone Hero using GameInput v4 and one ViGEmBus Xbox 360 controller.

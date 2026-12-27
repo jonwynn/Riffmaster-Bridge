@@ -1,4 +1,4 @@
-Riffmaster Bridge 0.1.0-beta.1
+Riffmaster Bridge 0.1.0
 Third-party notices
 ===================
 

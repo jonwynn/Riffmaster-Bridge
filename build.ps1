@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param([switch]$Test, [switch]$TestOnly, [switch]$Render, [switch]$HardwareTestBuild)
 $ErrorActionPreference = 'Stop'
-$version = '0.1.0-beta.1'
+$version = '0.1.0'
 $root = $PSScriptRoot
 $name = "RiffmasterBridge-$version-win-x64"
 $vg = Join-Path $root 'vendor\ViGEmClient'
@@ -88,7 +88,11 @@ try {
             $sources = @('bridge','controller','main','mapping','presentation','system_checks') | ForEach-Object { "$root\src\$_.cpp" }
             & $cl @flags $sources vigem.obj bridge.res "/Fe$name.exe" /link @links "$gi\GameInput.lib" /subsystem:windows /manifest:embed /manifestuac:no "/manifestinput:$root\src\app.manifest"
             Assert-ToolResult 'Riffmaster Bridge'
-            if ((Get-Item -LiteralPath "$work\$name.exe").VersionInfo.ProductVersion -ne $version) {throw 'Product version mismatch.'}
+            $info = (Get-Item -LiteralPath "$work\$name.exe").VersionInfo
+            if ($info.ProductVersion -cne $version -or $info.FileVersion -cne $version -or
+                $info.OriginalFilename -cne "$name.exe" -or $info.IsPreRelease -ne $version.Contains('-')) {
+                throw 'Desktop release metadata does not match the build version.'
+            }
             Publish-File "$work\$name.exe"
         }
     }

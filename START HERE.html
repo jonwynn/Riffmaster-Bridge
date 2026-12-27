@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Start here | Riffmaster Bridge 0.1.0-beta.1</title>
+<title>Start here | Riffmaster Bridge 0.1.0</title>
 <style>
 :root{color-scheme:dark;--ink:#eff5fc;--sub:#bfccdd;--back:#0d121b;--sheet:#171f2d;--mint:#78efcc;--line:#344357;--amber:#ffd78e}
 *{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
@@ -33,15 +33,15 @@ details p{padding-top:8px}footer{padding:18px 2px 7px}footer a{color:var(--sub)}
 </head>
 <body>
 <main>
-<header><span class="logo"><span class="frets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>RIFFMASTER BRIDGE</span><span>0.1.0-beta.1 &nbsp; / &nbsp; Windows x64</span></header>
+<header><span class="logo"><span class="frets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>RIFFMASTER BRIDGE</span><span>0.1.0 &nbsp; / &nbsp; Windows x64</span></header>
 <h1>Play Clone Hero with an Xbox Riffmaster</h1>
 <p>Connect the guitar’s wireless receiver and turn on the guitar. Wait for both lights to stay steady. Leave the receiver plugged in even if you use a charging cable.</p>
 <aside><p><strong>Playing Clone Hero 1.1?</strong> Leave this app and RB4InstrumentMapper closed. Click inside the game and press the guitar’s three-line <strong>Menu</strong> button. <a href="https://clonehero.net/2026/04/30/ch-v1.1-release.html">This version supports the Riffmaster directly.</a></p></aside>
 <section aria-labelledby="play">
 <div class="line"><h2 id="play">Play in Clone Hero 1.0</h2><span class="label">Tournament 1.0.0.4080</span></div>
 <ol>
-<li><strong>Open Riffmaster Bridge.</strong> Close RB4InstrumentMapper and Clone Hero 1.1. After setup, use the Start menu. For the portable ZIP, extract the files and open <code>RiffmasterBridge-0.1.0-beta.1-win-x64.exe</code> normally. For missing components, <a href="#setup">see the steps below</a>.</li>
-<li><strong>Click Start bridge.</strong> Windows will ask for administrator access to read the guitar while the game has focus. This beta is unsigned. Approve only a copy you trust. Run the game with normal permissions.</li>
+<li><strong>Open Riffmaster Bridge.</strong> Close RB4InstrumentMapper and Clone Hero 1.1. After setup, use the Start menu. For the portable ZIP, extract the files and open <code>RiffmasterBridge-0.1.0-win-x64.exe</code> normally. For missing components, <a href="#setup">see the steps below</a>.</li>
+<li><strong>Click Start bridge.</strong> Windows will ask for administrator access to read the guitar while the game has focus. The bridge and its installer are unsigned. Approve only a copy you trust. Run the game with normal permissions.</li>
 <li><strong>Tap Green.</strong> The app should show a green fret and an increasing report count. Keep it open while playing. You can minimize the window.</li>
 <li><strong>Join the game.</strong> Open Clone Hero 1.0 or return to its main menu. Click inside the game and press the three-line <strong>Menu</strong> button. Try the strum bar and Green.</li>
 <li><strong>When finished, click Stop bridge</strong> or close the app. Windows will remove the temporary Xbox 360 controller. Your receiver stays connected.</li>
@@ -60,7 +60,7 @@ details p{padding-top:8px}footer{padding:18px 2px 7px}footer a{color:var(--sub)}
 <p>Close games first. Open the <a href="https://www.nuget.org/packages/Microsoft.GameInput/4.1.327">official Microsoft.GameInput 4.1.327 package</a> and choose <strong>Download package</strong>. To extract it in Explorer, show file extensions, rename the downloaded file’s <code>.nupkg</code> ending to <code>.zip</code> and choose <strong>Extract All</strong>.</p>
 <p>Find <code>redist\GameInputRedist.msi</code>. Under <strong>Properties → Digital Signatures</strong>, confirm a valid Microsoft Corporation signature. If you accept a shared Windows runtime update, run the MSI and reopen the bridge. Keep newer installations. Avoid copying loose DLLs beside the app. <a href="https://docs.xbox.com/build/core-features/common/input/overviews/input-nuget">Microsoft’s installation guide</a></p></details>
 <details><summary>Developer Mode &nbsp;/&nbsp; Off</summary>
-<p>This beta checks for Developer Mode to receive Xbox instrument reports while the game has focus. Review <a href="https://learn.microsoft.com/en-us/windows/advanced-settings/">Microsoft’s Windows settings guide</a> and <a href="https://github.com/microsoftconnect/GameInput/issues/27">the background input discussion</a> first.</p>
+<p>The bridge checks for Developer Mode to receive Xbox instrument reports while the game has focus. Review <a href="https://learn.microsoft.com/en-us/windows/advanced-settings/">Microsoft’s Windows settings guide</a> and <a href="https://github.com/microsoftconnect/GameInput/issues/27">the background input discussion</a> first.</p>
 <p>On your own PC, search Windows Settings for <strong>Developer Mode</strong>. If you accept the change, enable only that setting. Leave Device Portal and Device Discovery off. You can restore the previous setting after closing the bridge. If you prefer to leave it off, play Clone Hero 1.1 directly.</p></details>
 <details><summary>ViGEmBus &nbsp;/&nbsp; Missing</summary>
 <p><strong class="warn">ViGEmBus is a retired Windows driver.</strong> It creates the virtual controller used by the older game. Read the <a href="https://docs.nefarius.at/projects/ViGEm/End-of-Life/">maintainer’s retirement notice</a> before deciding whether to install it. If an existing driver works, leave it alone.</p>
@@ -69,7 +69,8 @@ details p{padding-top:8px}footer{padding:18px 2px 7px}footer a{color:var(--sub)}
 <section aria-labelledby="help">
 <h2 id="help">If the report count stays at zero</h2>
 <p>Tap a fret while watching the app. A resting guitar can be silent. If there is still no change, stop the bridge, check pairing and the four setup items, then restart the bridge. Close other controller mappers and leave a free XInput slot.</p>
-<p class="help">For a support request, share your Clone Hero version, the four check results, any exact error and whether the count changes when you press Green. The app keeps input data in memory only. Check competition rules before using a virtual controller.</p>
+<p>The bridge processes guitar input in memory. It does not save input logs or send reports. Check competition rules before using a virtual controller.</p>
+<p class="help">For help, <a href="https://github.com/jonwynn/Riffmaster-Bridge/issues/new/choose">open a public issue</a> with the game version, the four check results and whether Green changes the report count. Remove names, account details, file paths and device serial numbers before posting. Skip full logs and desktop screenshots.</p>
 </section>
 <footer><span>Created by <a href="https://www.twitch.tv/jonw_CH">jonw_CH</a></span><span><a href="README.md">Technical notes</a> &nbsp; / &nbsp; <a href="THIRD-PARTY-NOTICES.txt">Acknowledgments</a></span></footer>
 </main>

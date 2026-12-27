@@ -51,6 +51,7 @@ function Test-ComponentPath([string]$name, [string]$options, [string]$calls,
         if ($case.exit -ne 0 -or !$case.log.Contains("SHARED_COMPONENTS_COMPLETE reboot=$state") -or
             !$case.log.Contains('VERSION_CHECKS_PASSED')) {throw "Setup check failed for $name. $($case.tail)"}
         $files = @($DesktopFile,'README.md','CHANGELOG.md','THIRD-PARTY-NOTICES.txt','START HERE.html',
+                    'docs\bridge.png','docs\BUILDING.md',
                     'Licenses\GameInput-License.txt','Licenses\GameInput-Notice.txt','Licenses\ViGEmBus-License.txt')
         $actual = @(Get-ChildItem -LiteralPath $case.folder -File -Recurse -Force)
         if ($actual.Count -ne $files.Count) {throw "Unexpected installed file count in simulation $name."}

@@ -7,7 +7,7 @@
 namespace riff {
 constexpr int design_width = 720;
 constexpr int design_height = 588;
-constexpr wchar_t version[] = L"0.1.0-beta.1";
+constexpr wchar_t version[] = L"0.1.0";
 constexpr wchar_t product[] = L"Riffmaster Bridge";
 
 struct View {

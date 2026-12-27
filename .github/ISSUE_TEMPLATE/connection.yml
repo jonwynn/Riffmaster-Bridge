@@ -1,0 +1,40 @@
+name: Riffmaster connection or input problem
+description: Report an issue with the Xbox receiver, setup or in-game controls.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report will be public.** Omit names, email addresses, device serial numbers, usernames and file paths. Please avoid full logs and desktop screenshots.
+        For Clone Hero 1.1, close the bridge and RB4InstrumentMapper and try the guitar's Menu button directly.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Which bridge, Windows and Clone Hero versions are you using?
+      placeholder: Riffmaster Bridge 0.1.0, Windows 11 x64, Clone Hero 1.0.0.4080
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Download
+      options:
+        - Windows installer
+        - Portable ZIP
+        - Local build
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Indicators and inputs
+      description: What do Xbox receiver, GameInput, Developer Mode and ViGEmBus show? Does the report count change when you press Green? If the app cannot start, say where setup stopped.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What happened?
+      description: List the steps, what you expected, what you saw and any short error message with personal details removed.
+    validations:
+      required: true
