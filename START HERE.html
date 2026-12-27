@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Start here | Riffmaster Bridge 0.1.0-beta.1</title>
+<style>
+:root{color-scheme:dark;--ink:#eff5fc;--sub:#bfccdd;--back:#0d121b;--sheet:#171f2d;--mint:#78efcc;--line:#344357;--amber:#ffd78e}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:36px 30px 25px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font-size:.88rem;color:var(--sub)}header{border-bottom:1px solid var(--line);padding-bottom:15px}
+.logo{letter-spacing:.12em;font-weight:700;color:var(--ink);font-size:.81rem} .frets{display:inline-flex;gap:4px;margin-right:10px;vertical-align:-1px}
+.frets i{border:1px solid transparent;border-radius:3px;display:block;width:9px;height:14px;background:#65ec97;transform:skewX(-10deg)}
+.frets i:nth-child(2){background:#ff767d}.frets i:nth-child(3){background:#ffda65}.frets i:nth-child(4){background:#68b1ff}.frets i:nth-child(5){background:#ffa763}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4.2vw,2.6rem);letter-spacing:-.035em;margin:24px 0 5px;line-height:1.15}
+h2{font-size:1.35rem;line-height:1.3;letter-spacing:-.015em}h3{font-size:1.06rem}p,li{color:var(--sub)}strong{color:var(--ink)}a{color:var(--mint);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+section,aside{margin-top:20px;border:1px solid var(--line);padding:20px 24px;border-radius:15px;background:var(--sheet)}
+aside{border-left:4px solid var(--mint);padding:14px 20px;background:transparent}aside strong:first-child{color:var(--mint)}
+.label{font-size:.8rem;text-transform:uppercase;color:var(--mint);letter-spacing:.1em;font-weight:700}ol{padding:0;counter-reset:steps;list-style:none;margin:20px 0}
+li{position:relative;min-height:32px;padding-left:42px;margin-bottom:15px}li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:0;width:28px;height:28px;border:1px solid var(--mint);border-radius:50%;text-align:center;color:var(--mint);font-size:.9rem;font-weight:600;line-height:26px}
+.help{border-top:1px solid var(--line);padding-top:14px;font-size:.95rem}.warn{color:var(--amber)}
+code,kbd{display:inline;font:.89em/1.45 Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--back);white-space:nowrap}
+section>p{margin:8px 0 16px}details{border-top:1px solid var(--line);padding:11px 0}details:last-child{padding-bottom:1px}summary{cursor:pointer;color:var(--mint);font-weight:600}
+details p{padding-top:8px}footer{padding:18px 2px 7px}footer a{color:var(--sub)}
+@media(max-width:570px){main{padding:18px 13px}section,aside{padding:16px}li{padding-left:34px}.line{gap:6px}h1{margin-top:20px}header{gap:4px}}
+@media(forced-colors:active){:root{--ink:CanvasText;--sub:CanvasText;--back:Canvas;--sheet:Canvas;--mint:LinkText;--line:CanvasText;--amber:CanvasText}.frets{display:none}}
+@media print{:root{color-scheme:light;--back:white;--sheet:white;--ink:#111;--sub:#222;--mint:#005747;--line:#888;--amber:#604100}main{padding:0}body{font-size:10pt}section,aside,li,details{break-inside:avoid}section{padding:12px}details::details-content{display:block;content-visibility:visible}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="logo"><span class="frets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>RIFFMASTER BRIDGE</span><span>0.1.0-beta.1 &nbsp; / &nbsp; Windows x64</span></header>
+<h1>Play Clone Hero with an Xbox Riffmaster</h1>
+<p>Connect the guitar’s wireless receiver and turn on the guitar. Wait for both lights to stay steady. Leave the receiver plugged in even if you use a charging cable.</p>
+<aside><p><strong>Playing Clone Hero 1.1?</strong> Leave this app and RB4InstrumentMapper closed. Click inside the game and press the guitar’s three-line <strong>Menu</strong> button. <a href="https://clonehero.net/2026/04/30/ch-v1.1-release.html">This version supports the Riffmaster directly.</a></p></aside>
+<section aria-labelledby="play">
+<div class="line"><h2 id="play">Play in Clone Hero 1.0</h2><span class="label">Tournament 1.0.0.4080</span></div>
+<ol>
+<li><strong>Open Riffmaster Bridge.</strong> Close RB4InstrumentMapper and Clone Hero 1.1. After setup, use the Start menu. For the portable ZIP, extract the files and open <code>RiffmasterBridge-0.1.0-beta.1-win-x64.exe</code> normally. For missing components, <a href="#setup">see the steps below</a>.</li>
+<li><strong>Click Start bridge.</strong> Windows will ask for administrator access to read the guitar while the game has focus. This beta is unsigned. Approve only a copy you trust. Run the game with normal permissions.</li>
+<li><strong>Tap Green.</strong> The app should show a green fret and an increasing report count. Keep it open while playing. You can minimize the window.</li>
+<li><strong>Join the game.</strong> Open Clone Hero 1.0 or return to its main menu. Click inside the game and press the three-line <strong>Menu</strong> button. Try the strum bar and Green.</li>
+<li><strong>When finished, click Stop bridge</strong> or close the app. Windows will remove the temporary Xbox 360 controller. Your receiver stays connected.</li>
+</ol>
+<p class="help"><strong>The app responds but the game doesn’t?</strong> Press <kbd>Space</kbd> in the game. Choose <strong>Assign Controller</strong> for your player and press Green. Windows may call it <strong>Controller (XBOX 360 For Windows)</strong>. The player number can differ from the XInput slot.</p>
+</section>
+<section aria-labelledby="setup">
+<h2 id="setup">Setting up another PC</h2>
+<p><strong>Use the single file ending in <code>-Setup.exe</code> on a new PC.</strong> Review the publisher terms. On <strong>Windows components</strong>, check each missing item you agree to install. The installer includes the runtime and driver and skips existing compatible components. They affect every user on the PC. ViGEmBus is retired. Read its section below before deciding.</p>
+<p>Developer Mode is a Windows setting. The finish page can open Settings for you. Enable it only if you have permission. If prompted, restart Windows before playing. Removing the bridge leaves the shared components and settings in place.</p>
+<p>Using the portable ZIP? Check the four indicators in the app. You can run setup later or use the manual steps below. Skip items that already pass.</p>
+<details><summary>Xbox receiver &nbsp;/&nbsp; Unplugged, multiple or wrong driver</summary>
+<p>Use one Xbox One or Series PDP Riffmaster receiver with USB ID <code>0E6F:0248</code>. A generic Xbox 360 receiver and PlayStation models are unsupported. Plug it directly into a USB port and wait for pairing.</p>
+<p>In Device Manager, check that the receiver uses the Xbox Gaming Device driver. If it uses WinUSB or libusb, stop and check with the PC owner before changing any drivers. Do not replace a working Xbox driver.</p></details>
+<details><summary>GameInput &nbsp;/&nbsp; Missing or earlier than 4.1.327</summary>
+<p>Close games first. Open the <a href="https://www.nuget.org/packages/Microsoft.GameInput/4.1.327">official Microsoft.GameInput 4.1.327 package</a> and choose <strong>Download package</strong>. To extract it in Explorer, show file extensions, rename the downloaded file’s <code>.nupkg</code> ending to <code>.zip</code> and choose <strong>Extract All</strong>.</p>
+<p>Find <code>redist\GameInputRedist.msi</code>. Under <strong>Properties → Digital Signatures</strong>, confirm a valid Microsoft Corporation signature. If you accept a shared Windows runtime update, run the MSI and reopen the bridge. Keep newer installations. Avoid copying loose DLLs beside the app. <a href="https://docs.xbox.com/build/core-features/common/input/overviews/input-nuget">Microsoft’s installation guide</a></p></details>
+<details><summary>Developer Mode &nbsp;/&nbsp; Off</summary>
+<p>This beta checks for Developer Mode to receive Xbox instrument reports while the game has focus. Review <a href="https://learn.microsoft.com/en-us/windows/advanced-settings/">Microsoft’s Windows settings guide</a> and <a href="https://github.com/microsoftconnect/GameInput/issues/27">the background input discussion</a> first.</p>
+<p>On your own PC, search Windows Settings for <strong>Developer Mode</strong>. If you accept the change, enable only that setting. Leave Device Portal and Device Discovery off. You can restore the previous setting after closing the bridge. If you prefer to leave it off, play Clone Hero 1.1 directly.</p></details>
+<details><summary>ViGEmBus &nbsp;/&nbsp; Missing</summary>
+<p><strong class="warn">ViGEmBus is a retired Windows driver.</strong> It creates the virtual controller used by the older game. Read the <a href="https://docs.nefarius.at/projects/ViGEm/End-of-Life/">maintainer’s retirement notice</a> before deciding whether to install it. If an existing driver works, leave it alone.</p>
+<p>If you accept the trade-off, use only the <a href="https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0">maintainer’s final signed installer</a>. Verify the signature, restart if requested and reopen the app. Stop if Windows blocks the driver. Leave security protections enabled.</p></details>
+</section>
+<section aria-labelledby="help">
+<h2 id="help">If the report count stays at zero</h2>
+<p>Tap a fret while watching the app. A resting guitar can be silent. If there is still no change, stop the bridge, check pairing and the four setup items, then restart the bridge. Close other controller mappers and leave a free XInput slot.</p>
+<p class="help">For a support request, share your Clone Hero version, the four check results, any exact error and whether the count changes when you press Green. The app keeps input data in memory only. Check competition rules before using a virtual controller.</p>
+</section>
+<footer><span>Created by <a href="https://www.twitch.tv/jonw_CH">jonw_CH</a></span><span><a href="README.md">Technical notes</a> &nbsp; / &nbsp; <a href="THIRD-PARTY-NOTICES.txt">Acknowledgments</a></span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/release/
+/installer/redist/
+*.obj
+*.exp
+*.ilk
+*.pdb
+*.res

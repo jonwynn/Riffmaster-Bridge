@@ -1,0 +1,5 @@
+# Keep source checkouts consistent, including the byte-checked ViGEmBus license.
+* text=auto eol=lf
+# Preserve upstream SDK files byte for byte.
+vendor/** -text
+*.lib binary
